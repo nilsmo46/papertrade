@@ -1,0 +1,31 @@
+{
+ "_comment": "Overrides papertrade/core.py DEFAULT_CONFIG. Each strategy has its own account (capital_per_strategy, or its own 'capital'), so results compare cleanly. Times are IST. Freeze this file for the month: changing parameters mid-trial invalidates the comparison.",
+ "capital_per_strategy": 1000000,
+ "risk_per_trade_pct": 0.5,
+ "max_position_pct": 20,
+ "max_open_positions": 5,
+ "slippage_bps": 5,
+ "backtest": {
+  "model_lot_size": 65,
+  "expiry_weekday": 1,
+  "_comment": "Options model assumptions for backtests only. Verify the current NIFTY lot size and weekly expiry weekday on NSE before trusting rupee figures; live runs read both from Kite's instrument file."
+ },
+ "strategies": {
+  "earn_50k_x10_d20": {
+   "_comment": "Added 25 Nov evening (user): earnings drift sized for Rs 50K. Point-in-time study (RESEARCH.md \u00a717): >= 8 % reaction, 20-session hold, 10 equal slots, biggest reaction first; 2019-23 12.5 %/yr, DD -21 %. The 25 % stop is a disaster stop only (the study had none; a 25 % stop changed nothing). Runs from 26 Nov.",
+   "type": "event_momentum",
+   "enabled": true,
+   "watchlist": "NIFTY500",
+   "min_turnover_cr": 10,
+   "event": "earnings",
+   "min_ret_pct": 8.0,
+   "vol_multiple": 2.0,
+   "stop_pct": 25,
+   "max_hold_days": 20,
+   "capital": 50000,
+   "slots": 10,
+   "max_open_positions": 10,
+   "max_new_per_day": 10
+  }
+ }
+}

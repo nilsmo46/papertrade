@@ -1,0 +1,14 @@
+# Only the paper-trading engine and what it imports are published; the other scripts and CSVs here stay local.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/requirements.txt
+!/gemini_nr7_batched_volume.py
+!/experiment/
+!/papertrade/
+experiment/cache/
+experiment/ledger/
+experiment/logs/
+__pycache__/
+.DS_Store

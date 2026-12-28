@@ -1,0 +1,52 @@
+{
+ "_comment": "Every signal taken (25 slots) so per-trade outcomes don't depend on slot luck",
+ "capital_per_strategy": 1000000,
+ "risk_per_trade_pct": 0.5,
+ "max_position_pct": 20,
+ "max_open_positions": 5,
+ "slippage_bps": 5,
+ "backtest": {
+  "model_lot_size": 65,
+  "expiry_weekday": 1,
+  "_comment": "Options model assumptions for backtests only. Verify the current NIFTY lot size and weekly expiry weekday on NSE before trusting rupee figures; live runs read both from Kite's instrument file."
+ },
+ "strategies": {
+  "all_gap_s7t15": {
+   "type": "event_momentum",
+   "enabled": true,
+   "watchlist": "NIFTY500",
+   "min_turnover_cr": 10,
+   "stop_atr": 3.0,
+   "event": "gap",
+   "min_gap_pct": 3.0,
+   "vol_multiple": 3.0,
+   "close_pos": 0.7,
+   "stop_pct": 7,
+   "target_pct": 15,
+   "max_hold_days": 60,
+   "capital": 1000000,
+   "slots": 25,
+   "max_open_positions": 25,
+   "max_new_per_day": 25
+  },
+  "all_earn_s7t15": {
+   "type": "event_momentum",
+   "enabled": true,
+   "watchlist": "NIFTY500",
+   "min_turnover_cr": 10,
+   "stop_atr": 3.0,
+   "event": "earnings",
+   "min_gap_pct": 3.0,
+   "vol_multiple": 2.0,
+   "close_pos": 0.7,
+   "stop_pct": 7,
+   "target_pct": 15,
+   "max_hold_days": 60,
+   "capital": 1000000,
+   "slots": 25,
+   "max_open_positions": 25,
+   "max_new_per_day": 25,
+   "min_ret_pct": 8.0
+  }
+ }
+}

@@ -1,0 +1,17 @@
+state.json
+state.tmp
+ledger/
+cache/
+logs/
+kite.env
+.kite_session.json
+neo.env
+state.lock
+backup_*/
+__pycache__/
+*.pyc
+com.nilesh.papertrade.plist
+crontab.txt
+.env
+*.env
+!neo.env.example
